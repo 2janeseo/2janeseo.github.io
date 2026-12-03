@@ -106,11 +106,25 @@ body {
   r: 16
 }
 
-.scene-slider .ss-rewind-art {
-  transition: opacity .2s
+.scene-slider .ss-rewind-art,
+.scene-slider .ss-forward-art {
+  transition: opacity .25s
 }
 
-.scene-slider.is-rewind-hover .ss-rewind-art {
+.scene-slider .ss-rewind-art {
+  opacity: 0
+}
+
+.scene-slider.is-2026 .ss-rewind-art {
+  opacity: 1
+}
+
+.scene-slider.is-2026 .ss-forward-art {
+  opacity: 0
+}
+
+.scene-slider:not(.is-2026).is-rewind-hover .ss-forward-art,
+.scene-slider.is-2026.is-rewind-hover .ss-rewind-art {
   opacity: .6
 }
 
@@ -714,8 +728,8 @@ body {
 
 @media (pointer:fine) {
 
-  .check-scene,
-  .check-scene * {
+  .check-scene:not(.is-result),
+  .check-scene:not(.is-result) * {
     cursor: none !important
   }
 }
@@ -871,6 +885,43 @@ body {
 
 .iv-3d-hint {
   font-weight: 300
+}
+
+.iv-3d-guide {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px #3FC6E2, 0 0 12px 5px rgba(63, 198, 226, .85), 0 0 26px 8px rgba(255, 255, 255, .6);
+  animation: iv-twinkle 1.2s ease-in-out infinite
+}
+
+.iv-3d.is-drag .iv-3d-guide {
+  animation: none;
+  opacity: 1
+}
+
+@keyframes iv-twinkle {
+
+  0%,
+  100% {
+    opacity: .55;
+    transform: scale(.85)
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2)
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .iv-3d-guide {
+    animation: none
+  }
 }
 
 /* 봉투가 잘리지 않게 */

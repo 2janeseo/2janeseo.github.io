@@ -15,7 +15,8 @@
   var LEN = 1600;
   var scenes = Array.prototype.slice.call(document.querySelectorAll('[data-lock]')).map(function (el) {
     return { el: el, p: 0, len: parseFloat(el.getAttribute('data-lock')) || LEN,
-             tail: parseInt(el.getAttribute('data-tail'), 10) || 0, ready: false, count: 0 };
+             tail: parseInt(el.getAttribute('data-tail'), 10) || 0, ready: false, count: 0, done: false,
+             steps: parseInt(el.getAttribute('data-steps'), 10) || 0, acc: 0, wait: el.hasAttribute('data-wait') };
   });
   if (!scenes.length) return;
 
@@ -29,7 +30,10 @@
   window.sceneLockReady = function (el, on) {
     for (var i = 0; i < scenes.length; i++) if (scenes[i].el === el) scenes[i].ready = !!on;
   };
-  function notify() { window.dispatchEvent(new Event('scenelock')); }
+  function notify() {
+    scenes.forEach(function (s) { if (s.p >= 1 && s.live) s.done = true; });
+    window.dispatchEvent(new Event('scenelock'));
+  }
   window.sceneLockSet = function (el, p) {
     for (var i = 0; i < scenes.length; i++) if (scenes[i].el === el) scenes[i].p = clamp(p);
   };
@@ -56,11 +60,14 @@
   function take(dy, fresh) {
     for (var i = 0; i < scenes.length; i++) {
       var s = scenes[i], r = s.el.getBoundingClientRect(), t = center(r);
+      if (s.done) continue;
       var down = dy > 0 && s.p < 1 && r.top <= t + 1 && r.top > t - r.height * 0.5;
       var up = dy < 0 && s.p > 0 && r.top >= t - 1 && r.top < t + r.height * 0.5;
       if (down || up) {
         if (Math.abs(r.top - t) > 0.5) window.scrollBy(0, r.top - t);
+        s.live = true;
         if (dy < 0) s.count = 0;
+        if (s.steps) return step(s, dy, fresh);
         if (s.tail && dy > 0 && fresh !== 'touch') {
           if (s.p >= 0.9 - 1e-6) {
             if (!s.ready || !fresh) return true;
@@ -77,11 +84,33 @@
     return false;
   }
 
+  function step(s, dy, fresh) {
+    if (fresh === 'touch') {
+      s.acc += dy;
+      if (Math.abs(s.acc) < 90) return true;
+      s.acc = 0;
+    } else if (!fresh) return true;
+    var k = Math.round(s.p / 0.9 * s.steps);
+    if (dy > 0) {
+      if (s.p >= 0.9 - 1e-6) {
+        if (s.wait && !s.ready) return true;
+        s.p = 1; notify(); return false;
+      }
+      k = Math.min(s.steps, k + 1);
+    } else {
+      if (k <= 0) { s.p = 0; notify(); return false; }
+      k = k - 1;
+    }
+    s.p = k / s.steps * 0.9; notify();
+    return true;
+  }
+
   window.sceneLockTake = take;
 
   // 스크롤바를 끌어서 건너뛴 경우: 위치로 진행도를 맞춤
   window.addEventListener('scroll', function () {
     scenes.forEach(function (s) {
+      if (s.done) return;
       var r = s.el.getBoundingClientRect(), t = center(r);
       if (r.top > t + r.height * 0.5 && s.p !== 0) { s.p = 0; notify(); }
       else if (r.top < t - r.height * 0.5 && s.p !== 1) { s.p = 1; notify(); }
@@ -170,7 +199,7 @@
     if (Math.abs(window.scrollY - c) > 40) { go(i); return; }
     if (dir > 0) {
       var t = task(el);
-      if (t) {
+      if (t && !el.__passed) {
         if (!t.done(el)) { el.__doneAt = 0; el.__extra = 0; return; }
         var now = performance.now();
         if (!el.__doneAt) el.__doneAt = now;
@@ -179,6 +208,7 @@
       }
     }
     el.__extra = 0;
+    if (dir > 0 && task(el) && task(el).done(el)) el.__passed = true;
     go(i + dir);
   }
 
@@ -395,6 +425,26 @@
     }
     placeHint();
 
+    var guide = document.createElement('div');
+    guide.className = 'iv-3d-guide';
+    guide.style.visibility = 'hidden';
+    ov.appendChild(guide);
+    var mark = new T.Group(); L.grp.add(mark);
+    function mul(m, v) {
+      var e = m.elements;
+      return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12] * v[3], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13] * v[3],
+              e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14] * v[3], e[3] * v[0] + e[7] * v[1] + e[11] * v[2] + e[15] * v[3]];
+    }
+    function placeGuide() {
+      var y = Y0 + 46 + (Y1 - Y0 - 46) * Math.min(1, st.tear);
+      mark.position.set((SPLIT - (X0 + X1) / 2) * S, ((Y0 + Y1) / 2 - y) * S, THICK);
+      mark.updateMatrixWorld(true);
+      var w = mark.matrixWorld.elements;
+      var c = mul(camera.projectionMatrix, mul(camera.matrixWorldInverse, [w[12], w[13], w[14], 1]));
+      guide.style.left = ((c[0] / c[3] + 1) / 2 * vw).toFixed(1) + 'px';
+      guide.style.top = ((1 - c[1] / c[3]) / 2 * vh).toFixed(1) + 'px';
+    }
+
     var phase = 'move', t0 = performance.now(), flipT = 0, goneT = 0, healT = 0, healFrom = 0, torn = false;
     var tx = o.tilt ? o.tilt.x : 0, ty = o.tilt ? o.tilt.y : 0, mx = o.mouse ? o.mouse.x : 0, my = o.mouse ? o.mouse.y : 0, drag = null;
     function ease(q) { return q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; }
@@ -429,7 +479,7 @@
     function finishTear() {
       if (phase !== 'back') return;
       phase = 'tearing'; drag = null; goneT = performance.now(); healFrom = st.tear;
-      hint.remove(); ov.classList.remove('is-wait', 'is-drag');
+      hint.remove(); guide.remove(); ov.classList.remove('is-wait', 'is-drag');
     }
     function cleanup() {
       renderer.setAnimationLoop(null);
@@ -462,6 +512,7 @@
           phase = 'back'; st.bow = 0; flip.rotation.x = 0; fly.position.z = 0;
           ov.classList.add('is-wait');
           hint.style.visibility = '';
+          guide.style.visibility = '';
         }
       }
       // 3) 마우스로 기울기, 기울기에 따라 홀로그램이 미끄러짐
@@ -494,6 +545,7 @@
         if (g > 3.6) { cleanup(); return; }
       }
       shape(L); shape(R);
+      if (phase === 'back') { scene.updateMatrixWorld(); camera.updateMatrixWorld(); placeGuide(); }
       var fade = phase === 'tearing' ? Math.min(1, (now - goneT) / 1200) : 0;
       shadow.material.opacity = (phase === 'move' ? 0 : 0.9 - fly.position.z * 0.3) * (1 - fade);
       shadow.position.x = -ty * 0.8; shadow.position.y = -0.35 + tx * 0.6;
@@ -1176,7 +1228,7 @@
   }
   function kindAt(target) {
     if (!target || !target.closest) return null;
-    for (var n in KINDS) if (target.closest(KINDS[n].scenes)) return n;
+    for (var n in KINDS) { var sc = target.closest(KINDS[n].scenes); if (sc && !sc.classList.contains('is-result')) return n; }
     return null;
   }
   function loop() {
@@ -1212,6 +1264,7 @@
     if (x < 0) return;
     setKind(kindAt(document.elementFromPoint(x, y)));
   }, { passive: true });
+  window.penRefresh = function () { if (x >= 0) setKind(kindAt(document.elementFromPoint(x, y))); };
   document.addEventListener('mouseleave', function () {
     if (active) pens[active].classList.remove('is-on');
     active = null;
@@ -1418,8 +1471,8 @@
   // 보이기: 등장 -> 바로 타이핑
   var nextSlot = 0;
   function show(v) {
-    var token = ++v.token;
-    if (reduce) { setLook(v, 1); typeTo(v, v.total); return; }
+    var token = ++v.token; v.done = false;
+    if (reduce) { setLook(v, 1); typeTo(v, v.total); v.done = true; if (v.onDone) v.onDone(); return; }
     var now = performance.now();
     var start = Math.max(now, nextSlot);
     nextSlot = start + GAP_MS;
@@ -1435,7 +1488,7 @@
         var n = Math.min(v.total, Math.floor((e - typeStart) / CHAR_MS) + 1);
         typeTo(v, n);
         v.cursor.classList.toggle('is-on', n < v.total);
-        if (n >= v.total && a >= 1) { v.cursor.classList.remove('is-on'); v.cursor.setAttribute('opacity', '0'); return; }
+        if (n >= v.total && a >= 1) { v.cursor.classList.remove('is-on'); v.cursor.setAttribute('opacity', '0'); v.done = true; if (v.onDone) v.onDone(); return; }
       }
       requestAnimationFrame(step);
     })(now);
@@ -1443,24 +1496,57 @@
 
   // 숨기기: 사라지고 글자 지움
   function hide(v) {
-    v.token++;
+    v.token++; v.done = false;
     setLook(v, 0);
     typeTo(v, 0);
     v.cursor.classList.remove('is-on');
     v.cursor.setAttribute('opacity', '0');
   }
 
+  // 천천히 사라짐 (아래로 살짝 내려가며)
+  function fadeOut(v) {
+    var token = ++v.token, from = parseFloat(v.g.getAttribute('opacity')) || 0, t0 = performance.now();
+    v.done = false;
+    v.cursor.classList.remove('is-on'); v.cursor.setAttribute('opacity', '0');
+    if (reduce || from <= 0) { hide(v); return; }
+    (function step(t) {
+      if (token !== v.token) return;
+      var a = Math.min(1, (t - t0) / 420);
+      setLook(v, from * (1 - a));
+      if (a < 1) requestAnimationFrame(step); else { typeTo(v, 0); }
+    })(t0);
+  }
+
   function setup(scene) {
     var voices = Array.prototype.map.call(scene.querySelectorAll('.voice'), makeVoice);
     voices.forEach(function (v) { hide(v); });
     if (scene.hasAttribute('data-lock') && window.sceneLock) {
-      var order = voices.slice().sort(function (a, b) { return a.g.getBBox().y - b.g.getBBox().y; });
-      window.addEventListener('scenelock', function () {
-        var k = Math.ceil(Math.min(1, window.sceneLock(scene) / 0.9) * order.length - 0.15);
-        order.forEach(function (v, i) {
-          if (i < k && !v.on) { v.on = true; show(v); }
-          else if (i >= k && v.on) { v.on = false; hide(v); }
+      var byY = function (a, b) { return a.g.getBBox().y - b.g.getBBox().y; };
+      var set1 = voices.filter(function (v) { return v.g.getAttribute('data-set') !== '2'; }).sort(byY);
+      var set2 = voices.filter(function (v) { return v.g.getAttribute('data-set') === '2'; }).sort(byY);
+      var pills = scene.querySelectorAll('.vs-pill');
+      var steps = set1.length + (set2.length ? 1 + set2.length : 0), cur = '1';
+      function showPill(set) {
+        if (set === cur) return; cur = set;
+        Array.prototype.forEach.call(pills, function (p) { p.style.opacity = p.getAttribute('data-set') === set ? '1' : '0'; });
+      }
+      function apply(list, n) {
+        list.forEach(function (v, i) {
+          if (i < n && !v.on) { v.on = true; show(v); }
+          else if (i >= n && v.on) { v.on = false; fadeOut(v); }
         });
+      }
+      var last = (set2.length ? set2 : set1);
+      function check() {
+        var k = Math.ceil(Math.min(1, window.sceneLock(scene) / 0.9) * steps - 0.15);
+        window.sceneLockReady(scene, k >= steps && last.every(function (v) { return v.done; }));
+      }
+      voices.forEach(function (v) { v.onDone = check; });
+      window.addEventListener('scenelock', function () {
+        var k = Math.max(0, Math.ceil(Math.min(1, window.sceneLock(scene) / 0.9) * steps - 0.15));
+        if (k <= set1.length) { apply(set2, 0); apply(set1, k); showPill('1'); }
+        else { apply(set1, 0); apply(set2, k - set1.length - 1); showPill('2'); }
+        check();
       });
       return;
     }
@@ -2911,6 +2997,7 @@
         bt.setAttribute('fill', st.text); bt.textContent = m;
       });
       view = 'result'; resT = performance.now();
+      scene.classList.add('is-result'); if (window.penRefresh) window.penRefresh();
       quiz.style.opacity = '0';
       setTimeout(function () { if (view === 'result') quiz.setAttribute('display', 'none'); }, 300);
       results.setAttribute('display', 'inline');
@@ -2919,6 +3006,7 @@
     }
     function backToQuiz() {
       view = 'quiz';
+      scene.classList.remove('is-result'); if (window.penRefresh) window.penRefresh();
       results.setAttribute('display', 'none');
       quiz.setAttribute('display', 'inline'); quiz.style.opacity = '1';
       for (var q = 0; q < 5; q++) if (ans[q] >= 0) { var mk = marks[q + '-' + ans[q]]; mk.anim++; mk.g.setAttribute('opacity', '0'); }
@@ -3077,6 +3165,11 @@
       if (lines) lines.setAttribute('opacity', smooth(0.1, 0.45, t).toFixed(3));
       setOpacity(g2026, smooth(0.75, 1, t));
       range.setAttribute('aria-valuetext', range.value / range.max < 0.5 ? '2025년' : '2026년');
+      var at2026 = target >= 0.5;
+      if (at2026 !== scene.classList.contains('is-2026')) {
+        scene.classList.toggle('is-2026', at2026);
+        if (rewind) rewind.setAttribute('aria-label', at2026 ? '2025로 되감기' : '2026으로');
+      }
     }
 
     function drawPeople(t, dt) {
@@ -3151,11 +3244,11 @@
     range.addEventListener('pointerdown', function () { scene.classList.add('is-dragging'); });
     window.addEventListener('pointerup', function () { scene.classList.remove('is-dragging'); });
 
-    // 되감기: 손잡이는 바로 2025로, 사람들은 뛰어서 돌아감
     if (rewind) {
       rewind.addEventListener('click', function () {
-        range.value = 0; target = 0; drawStatic(shown); kick();
-        if (window.sceneLockSet) window.sceneLockSet(scene, 0);
+        var to = target >= 0.5 ? 0 : 1;
+        range.value = to * range.max; target = to; drawStatic(shown); kick();
+        if (window.sceneLockSet) window.sceneLockSet(scene, to * 0.9);
       });
       rewind.addEventListener('pointerenter', function () { scene.classList.add('is-rewind-hover'); });
       rewind.addEventListener('pointerleave', function () { scene.classList.remove('is-rewind-hover'); });
