@@ -841,6 +841,10 @@
   var RELAX = 900;
   var TOP = 80;
   var played = false;
+  var HOLES = [763.7, 1450.7, 2531.3, 3611.8, 3817.9, 4692.3, 4898.4, 5772.9, 6315.2, 6853.4, 7934.0, 8632.3, 9014.5, 10095.0,
+    11175.6, 12256.1, 13336.7, 14119.1, 14417.2, 15497.7, 16578.3, 17081.2, 17658.8, 18297.8, 18739.4, 19819.9, 20900.4,
+    21981.0, 23061.5, 23721.9];
+  var HR = 38;
 
   var strip = new Image();
   function preload() { if (!strip.src) strip.src = 'images/print-strip.jpg'; }
@@ -983,6 +987,30 @@
           g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(.5, 'rgba(255,255,255,' + (0.55 * bend).toFixed(3) + ')'); g2.addColorStop(1, 'rgba(255,255,255,0)');
           ctx.fillStyle = g2; ctx.fillRect(x, yc - 26, PW, 52);
         }
+      }
+
+      var cnt = ys.length;
+      if (cnt > 1) {
+        ctx.save(); sx.save();
+        ctx.globalCompositeOperation = sx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = sx.fillStyle = '#000';
+        for (var h = 0; h < HOLES.length; h++) {
+          var rel = HOLES[h] - top;
+          if (rel < -HR || rel > cnt * DS + HR) continue;
+          var j = Math.max(0, Math.min(cnt - 2, Math.floor(rel / DS)));
+          var f = rel / DS - j, yy = ys[j] + (ys[j + 1] - ys[j]) * f + (rel < 0 ? rel : 0);
+          var sq = Math.max(0.2, (ys[j + 1] - ys[j]) / DS), P = pts[j];
+          ctx.beginPath();
+          ctx.ellipse(x, yy, HR, HR * sq, 0, 0, Math.PI * 2);
+          ctx.ellipse(x + PW, yy, HR, HR * sq, 0, 0, Math.PI * 2);
+          ctx.fill();
+          var syy = P.y + (rel - j * DS) + P.z * 0.45 + 8, ox = -P.z * 0.7;
+          sx.beginPath();
+          sx.ellipse(x + ox - 2, syy, HR, HR, 0, 0, Math.PI * 2);
+          sx.ellipse(x + PW + ox - 2, syy, HR, HR, 0, 0, Math.PI * 2);
+          sx.fill();
+        }
+        ctx.restore(); sx.restore();
       }
     }
 
