@@ -106,11 +106,25 @@ body {
   r: 16
 }
 
-.scene-slider .ss-rewind-art {
-  transition: opacity .2s
+.scene-slider .ss-rewind-art,
+.scene-slider .ss-forward-art {
+  transition: opacity .25s
 }
 
-.scene-slider.is-rewind-hover .ss-rewind-art {
+.scene-slider .ss-rewind-art {
+  opacity: 0
+}
+
+.scene-slider.is-2026 .ss-rewind-art {
+  opacity: 1
+}
+
+.scene-slider.is-2026 .ss-forward-art {
+  opacity: 0
+}
+
+.scene-slider:not(.is-2026).is-rewind-hover .ss-forward-art,
+.scene-slider.is-2026.is-rewind-hover .ss-rewind-art {
   opacity: .6
 }
 
@@ -640,6 +654,21 @@ body {
   bottom: 8.3%
 }
 
+.story-frame.paper:has(> .paper-shadow)::before {
+  display: none
+}
+
+.story-frame.paper>.paper-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0 !important;
+  pointer-events: none;
+  overflow: hidden
+}
+
 .story-frame.paper>.frame-svg {
   position: relative;
   z-index: 1
@@ -714,8 +743,8 @@ body {
 
 @media (pointer:fine) {
 
-  .check-scene,
-  .check-scene * {
+  .check-scene:not(.is-result),
+  .check-scene:not(.is-result) * {
     cursor: none !important
   }
 }
@@ -871,6 +900,43 @@ body {
 
 .iv-3d-hint {
   font-weight: 300
+}
+
+.iv-3d-guide {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px #3FC6E2, 0 0 12px 5px rgba(63, 198, 226, .85), 0 0 26px 8px rgba(255, 255, 255, .6);
+  animation: iv-twinkle 1.2s ease-in-out infinite
+}
+
+.iv-3d.is-drag .iv-3d-guide {
+  animation: none;
+  opacity: 1
+}
+
+@keyframes iv-twinkle {
+
+  0%,
+  100% {
+    opacity: .55;
+    transform: scale(.85)
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2)
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .iv-3d-guide {
+    animation: none
+  }
 }
 
 /* 봉투가 잘리지 않게 */
@@ -1226,34 +1292,286 @@ body {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: #222C3F;
   pointer-events: none;
-  transition: opacity .25s
+  transition: opacity .25s;
+  overflow: hidden;
+  background: #222C3F
+}
+
+.pi-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0
 }
 
 .pi-cover.is-done {
   opacity: 0
 }
 
-.pi-printer {
+.pi-cover::before,
+.machine-bg {
+  --pi-brush: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.9 .003' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.28'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  background-color: #2B3858;
+  background-image: var(--pi-brush);
+  background-blend-mode: overlay
+}
+
+.pi-cover::before {
+  background-position: 0 var(--mb-top, 0px)
+}
+
+.pi-cover::before {
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--mb-top, 0px), #000 var(--mb-top, 0px));
+  mask-image: linear-gradient(180deg, transparent var(--mb-top, 0px), #000 var(--mb-top, 0px))
+}
+
+/* 앞판 윗변 빛 */
+.pi-rim {
   position: absolute;
-  display: block;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, .16);
+  box-shadow: 0 -6px 10px rgba(0, 0, 0, .25)
+}
+
+.machine-bg {
+  border-top: 2px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 -6px 10px rgba(0, 0, 0, .25)
+}
+
+.intro-lock .machine-bg {
+  visibility: hidden
+}
+
+#frame-01 {
+  background: transparent
+}
+
+.machine-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none
+}
+
+.story {
+  position: relative;
   z-index: 1
 }
 
-.pi-feed {
-  position: absolute;
-  overflow: hidden;
-  z-index: 2
+#frame-03,
+#frame-03~.story-frame {
+  background: transparent
 }
 
-.pi-paper {
+.pi-recess,
+.mb-recess {
+  position: absolute;
+  border-radius: 30px;
+  background: #222C3F;
+  box-shadow: inset 0 22px 30px -8px rgba(0, 0, 0, .6), inset 18px 0 24px -14px rgba(0, 0, 0, .45), inset -18px 0 24px -14px rgba(0, 0, 0, .35),
+    0 2px 0 rgba(255, 255, 255, .18), -2px 0 0 rgba(255, 255, 255, .08), 2px 0 0 rgba(255, 255, 255, .08)
+}
+
+.pi-recess {
+  left: 70px;
+  right: 70px;
+  top: -46px;
+  bottom: -60px
+}
+
+/* 1920 기준 무대 (장면 폭에 맞춰 축소) */
+.pi-stage {
+  position: absolute;
+  width: 1920px;
+  transform-origin: 0 0
+}
+
+.pi-canvas {
   position: absolute;
   left: 0;
   top: 0;
+  width: 1920px;
+  z-index: 2
+}
+
+.pi-shadow {
+  z-index: 1;
+  filter: blur(22px)
+}
+
+.pi-slot {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 24px;
+  height: 96px;
+  z-index: 3
+}
+
+.pi-hshadow {
+  position: absolute;
+  left: 30px;
+  right: 10px;
+  top: 70px;
+  height: 70px;
+  border-radius: 30px;
+  background: rgba(0, 2, 8, .75);
+  filter: blur(22px);
+  transform: translate(-18px, 14px)
+}
+
+.pi-htop {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 14px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #8E96A3, #D9DEE5 60%, #F4F6F8);
+  clip-path: polygon(1.2% 0, 98.8% 0, 100% 100%, 0 100%)
+}
+
+.pi-rod {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 34px;
+  border-radius: 17px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E9ECF0 14%, #AEB4BD 34%, #5D646E 48%, #30353D 54%, #6F7680 62%, #C9CED5 78%, #F7F8FA 90%, #9AA1AB 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(0, 0, 0, .35)
+}
+
+.pi-rod::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff 12%, #fff 88%, transparent)
+}
+
+.pi-rod::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(255, 255, 255, .5))
+}
+
+.pi-cap {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 34px;
+  border-radius: 17px;
+  background: linear-gradient(180deg, #E8EBEF, #9AA1AB 40%, #3F454E 52%, #A3AAB4 70%, #EDEFF2)
+}
+
+.pi-cap.l {
+  left: -6px;
+  box-shadow: inset -4px 0 5px rgba(0, 0, 0, .35), 2px 0 0 rgba(0, 0, 0, .25)
+}
+
+.pi-cap.r {
+  right: -6px;
+  box-shadow: inset 4px 0 5px rgba(0, 0, 0, .35), -2px 0 0 rgba(0, 0, 0, .25)
+}
+
+.pi-front {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 44px;
+  height: 40px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #3A404A 0%, #15181E 18%, #0A0C10 70%, #1E232B 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 #8C939D, inset 0 -4px 0 rgba(0, 0, 0, .6), 0 6px 10px rgba(0, 0, 0, .45)
+}
+
+.pi-mouth {
+  position: absolute;
+  left: 180px;
+  right: 180px;
+  bottom: 0;
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #000, #07090D)
+}
+
+.pi-roller {
+  position: absolute;
+  top: 44px;
+  width: 250px;
+  height: 62px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .6))
+}
+
+.pi-roller.l {
+  left: 10px
+}
+
+.pi-roller.r {
+  right: 10px;
+  transform: scaleX(-1)
+}
+
+/* 스크롤 안내: 종이 끝 아래, 스크롤하면 사라짐 */
+.pi-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 270px;
+  z-index: 4;
+  text-align: center;
+  color: #DCE3F0;
+  opacity: 0;
+  transition: opacity .35s;
+  font: 700 32px/1 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .45)
+}
+
+.pi-hint.is-on {
+  opacity: 1
+}
+
+.pi-hint i {
   display: block;
-  width: 100%;
-  will-change: transform
+  width: 22px;
+  height: 22px;
+  margin: 18px auto 0;
+  border-right: 4px solid #DCE3F0;
+  border-bottom: 4px solid #DCE3F0;
+  transform: rotate(45deg);
+  animation: pi-bob 1.4s ease-in-out infinite
+}
+
+@keyframes pi-bob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(45deg);
+    opacity: .5
+  }
+
+  50% {
+    transform: translateY(10px) rotate(45deg);
+    opacity: 1
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pi-hint i {
+    animation: none
+  }
 }
 
 
@@ -1365,6 +1683,10 @@ body {
 
 .hole-art {
   pointer-events: none
+}
+
+.story-frame>.hole-art {
+  display: none
 }
 
 
@@ -1497,6 +1819,396 @@ body {
 .age-scene .ag-person.is-picked {
   --pk: #1C8FAE;
   --pb: #BFEFF9
+}
+
+
+.receipt-scene .rr-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  transform: scale(var(--rr-s, .625));
+  pointer-events: none;
+  line-height: 1;
+  --rr-ink: #2B2F3A;
+  --rr-red: #D9434F;
+  --rr-hi: #4A5F8C;
+  --rr-mid: #33456D;
+  --rr-lo: #212D49;
+  --rr-in: #2A3A5E;
+  --rr-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --rr-brush: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.9 .004' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.3'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>")
+}
+
+.receipt-scene .rr-defs {
+  position: absolute;
+  width: 0;
+  height: 0
+}
+
+.receipt-scene .rr-col {
+  position: absolute;
+  top: 338px;
+  width: 420px;
+  height: 700px
+}
+
+/* 패널과 안쪽 프레임 */
+.receipt-scene .rr-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: var(--rr-brush), linear-gradient(160deg, var(--rr-hi), var(--rr-mid) 45%, var(--rr-lo));
+  background-blend-mode: overlay, normal;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .22), inset -2px -3px 0 rgba(0, 0, 0, .28), 0 2px 0 rgba(0, 0, 0, .1), 0 18px 28px -10px rgba(25, 32, 50, .45), 0 50px 70px -40px rgba(25, 32, 50, .6)
+}
+
+.receipt-scene .rr-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .18), transparent 30%, transparent 70%, rgba(0, 0, 0, .12))
+}
+
+.receipt-scene .rr-frame {
+  position: absolute;
+  inset: 20px;
+  border-radius: 14px;
+  background: var(--rr-brush), linear-gradient(180deg, var(--rr-lo), var(--rr-in) 18%, var(--rr-mid));
+  background-blend-mode: overlay, normal;
+  box-shadow: inset 0 8px 14px rgba(0, 0, 0, .38), inset 0 -2px 0 rgba(255, 255, 255, .14), inset 3px 0 6px rgba(0, 0, 0, .18), 0 1px 0 rgba(255, 255, 255, .25), 0 -1px 0 rgba(0, 0, 0, .25)
+}
+
+.receipt-scene .rr-emboss {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 614px;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 2.5px;
+  background: linear-gradient(180deg, #F4F6FA 20%, #9AA3B5 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, .45)) drop-shadow(0 -1px 0 rgba(255, 255, 255, .25))
+}
+
+.receipt-scene .rr-emboss small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+  font-weight: 500
+}
+
+/* 출력구 (아래쪽, 종이는 위로 나옴) */
+.receipt-scene .rr-slot {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 568px;
+  height: 34px;
+  z-index: 5
+}
+
+.receipt-scene .rr-bar {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #D7DBE1 22%, #9AA1AB 40%, #4B515B 50%, #A8AEB7 62%, #E9ECEF 85%, #C3C8CF 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .35), 0 1px 0 rgba(0, 0, 0, .25), 0 10px 14px -4px rgba(0, 0, 0, .45)
+}
+
+.receipt-scene .rr-bar::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent)
+}
+
+.receipt-scene .rr-slit {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: -4px;
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #05070B, #1A1E26)
+}
+
+.receipt-scene .rr-clip {
+  position: absolute;
+  top: 2px;
+  width: 76px;
+  height: 30px;
+  transform: scaleY(-1)
+}
+
+.receipt-scene .rr-clip.l {
+  left: 2px
+}
+
+.receipt-scene .rr-clip.r {
+  right: 2px;
+  transform: scale(-1, -1)
+}
+
+/* 종이가 지나가는 영역 */
+.receipt-scene .rr-feed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 574px;
+  overflow: hidden;
+  z-index: 3
+}
+
+.receipt-scene .rr-feed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .45), transparent)
+}
+
+.receipt-scene .rr-wrap {
+  position: absolute;
+  left: 35px;
+  bottom: 0;
+  width: 310px;
+  will-change: transform;
+  transform: translateY(100%);
+  filter: drop-shadow(7px 12px 9px rgba(0, 0, 0, .32)) drop-shadow(1px 2px 1px rgba(0, 0, 0, .18))
+}
+
+/* 감열지 */
+.receipt-scene .rr-paper {
+  position: relative;
+  padding: 18px 14px 22px;
+  color: var(--rr-ink);
+  background: linear-gradient(180deg, #FFFFFF, #FBFBFC 55%, #ECEEF1)
+}
+
+.receipt-scene .rr-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--rr-noise);
+  background-size: 200px;
+  opacity: .35;
+  mix-blend-mode: multiply
+}
+
+.receipt-scene .rr-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(40, 48, 64, .07), transparent 8%, transparent 90%, rgba(40, 48, 64, .10))
+}
+
+.receipt-scene .rr-ink {
+  position: relative;
+  filter: url(#rr-ink-f);
+  font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', monospace;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap
+}
+
+.receipt-scene .rr-ink p {
+  margin: 0
+}
+
+.receipt-scene .rr-head {
+  text-align: center;
+  padding-bottom: 8px
+}
+
+.receipt-scene .rr-event {
+  font-size: 13px;
+  letter-spacing: 1px
+}
+
+.receipt-scene .rr-title {
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  margin-top: 6px !important
+}
+
+.receipt-scene .rr-meta {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: .7;
+  margin-top: 7px !important;
+  white-space: pre
+}
+
+.receipt-scene .rr-rule {
+  font-size: 9.8px;
+  font-weight: 500;
+  opacity: .55;
+  overflow: hidden;
+  margin: 4px 0 9px !important
+}
+
+.receipt-scene .rr-rule.rr-dbl {
+  line-height: 6.5px;
+  margin: 10px 0 14px !important
+}
+
+.receipt-scene .rr-cols {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.8px;
+  opacity: .6;
+  margin-bottom: 6px
+}
+
+.receipt-scene .rr-line {
+  display: flex;
+  align-items: baseline;
+  height: 28px;
+  padding-top: 12px;
+  font-size: 12.3px
+}
+
+.receipt-scene .rr-line em {
+  font-style: normal;
+  font-size: 13px;
+  margin-right: 4px
+}
+
+.receipt-scene .rr-line i {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  margin: 0 4px;
+  color: var(--rr-ink)
+}
+
+.receipt-scene .rr-line b {
+  font-size: 13.1px
+}
+
+.receipt-scene .rr-row b {
+  font-size: 13.9px
+}
+
+.receipt-scene .rr-sub {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: .55;
+  margin-top: -4px;
+  height: 10px
+}
+
+.receipt-scene .rr-red {
+  color: var(--rr-red)
+}
+
+.receipt-scene .rr-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14.8px
+}
+
+.receipt-scene .rr-total b {
+  font-size: 21.3px
+}
+
+.receipt-scene .rr-mult {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+  font-size: 10.7px
+}
+
+.receipt-scene .rr-mult span {
+  opacity: .7
+}
+
+.receipt-scene .rr-mult b {
+  font-size: 13.1px
+}
+
+.receipt-scene .rr-barcode {
+  height: 30px;
+  margin: 12px 2px 6px
+}
+
+.receipt-scene .rr-no {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  opacity: .7
+}
+
+/* STOP 도장 */
+.receipt-scene .rr-stamp {
+  position: absolute;
+  left: 190px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 2;
+  border: 4px solid var(--rr-red);
+  box-shadow: inset 0 0 0 3px #FBFBFC, inset 0 0 0 5px var(--rr-red);
+  color: var(--rr-red);
+  text-align: center;
+  filter: url(#rr-stamp-f);
+  mix-blend-mode: multiply;
+  transform: rotate(-12deg)
+}
+
+.receipt-scene .rr-stamp p {
+  margin: 0
+}
+
+.receipt-scene .rr-s1 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 22px !important
+}
+
+.receipt-scene .rr-s2 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -1px;
+  line-height: 1.05
+}
+
+.receipt-scene .rr-s3 {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 8.5px;
+  font-weight: 700
 }
 
 /* 장면 제목 (화면에서는 숨김) */

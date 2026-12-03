@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700;900&family=IBM+Plex+Mono:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=11290716">
+  <link rel="stylesheet" href="style.css?v=12032003">
 </head>
 <body>
 
@@ -34,110 +34,106 @@
       <h2 class="scene__title" id="scene04-title">이 거래는 암표일까요? (CASE B)</h2>
     </section>
 
-    <!-- 5. 인식 / 응답자 목소리 -->
-    <section class="story-frame paper voice-scene" id="frame-06" data-lock="1400" aria-labelledby="scene05-title">
+    <!-- 5. 인식 / 목소리 -->
+    <section class="story-frame paper voice-scene" id="frame-06" data-lock="2600" data-steps="13" data-wait aria-labelledby="scene05-title">
       <h2 class="scene__title" id="scene05-title">사람들은 암표 거래를 어떻게 인식하고 있을까?</h2>
     </section>
 
-    <!-- 6. 인식 / 언론과 팬의 목소리 -->
-    <section class="story-frame paper voice-scene" id="frame-07" data-lock="1100" aria-labelledby="scene06-title">
-      <h2 class="scene__title" id="scene06-title">사람들은 암표 거래를 어떻게 인식하고 있을까?</h2>
+    <!-- 6. 암표 구매 경험 -->
+    <section class="story-frame paper stat-scene" id="frame-08" data-lock="900" aria-labelledby="scene06-title">
+      <h2 class="scene__title" id="scene06-title">암표를 구매해 본 사람은 얼마나 될까?</h2>
     </section>
 
-    <!-- 7. 암표 구매 경험 -->
-    <section class="story-frame paper stat-scene" id="frame-08" data-lock="900" aria-labelledby="scene07-title">
-      <h2 class="scene__title" id="scene07-title">암표를 구매해 본 사람은 얼마나 될까?</h2>
+    <!-- 7. 나이대 고르기 -->
+    <section class="story-frame paper age-scene" id="frame-09" data-state="pick" aria-labelledby="scene07-title">
+      <h2 class="scene__title" id="scene07-title">당신은 이 중 어디에 있나요?</h2>
     </section>
 
-    <!-- 8. 나이대 고르기 -->
-    <section class="story-frame paper age-scene" id="frame-09" data-state="pick" aria-labelledby="scene08-title">
-      <h2 class="scene__title" id="scene08-title">당신은 이 중 어디에 있나요?</h2>
+    <!-- 8. 이용자 인식 -->
+    <section class="story-frame paper donut-scene" id="frame-12" aria-labelledby="scene08-title">
+      <h2 class="scene__title" id="scene08-title">티켓 재판매/규제에 대한 이용자 인식</h2>
     </section>
 
-    <!-- 9. 이용자 인식 -->
-    <section class="story-frame paper donut-scene" id="frame-12" aria-labelledby="scene09-title">
-      <h2 class="scene__title" id="scene09-title">티켓 재판매/규제에 대한 이용자 인식</h2>
-    </section>
-
-    <!-- 10. 암표 거래 규모 -->
-    <section class="story-frame paper dots-scene" id="frame-13" data-lock="1600" aria-labelledby="scene10-title">
-      <h2 class="scene__title" id="scene10-title">암표 거래, 얼마나 될까?</h2>
+    <!-- 9. 암표 거래 규모 -->
+    <section class="story-frame paper dots-scene" id="frame-13" data-lock="1600" aria-labelledby="scene09-title">
+      <h2 class="scene__title" id="scene09-title">암표 거래, 얼마나 될까?</h2>
       <canvas class="dt-canvas" aria-hidden="true"></canvas>
     </section>
 
-    <!-- 11. 가격 상승 -->
-    <section class="story-frame paper receipt-scene" id="frame-16" data-lock="1600" data-tail="2" aria-labelledby="scene11-title">
-      <h2 class="scene__title" id="scene11-title">이 티켓, 얼마까지 올라갈까?</h2>
+    <!-- 10. 가격 상승 -->
+    <section class="story-frame paper receipt-scene" id="frame-16" data-lock="1600" data-tail="2" aria-labelledby="scene10-title">
+      <h2 class="scene__title" id="scene10-title">이 티켓, 얼마까지 올라갈까?</h2>
+      <div class="rr-stage" aria-hidden="true"><svg class="rr-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="rr-rubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F48"/><stop offset=".5" stop-color="#15181D"/><stop offset="1" stop-color="#050608"/></linearGradient><filter id="rr-ink-f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="big"/><feColorMatrix in="big" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 -1" result="bigA"/><feMorphology in="SourceGraphic" operator="dilate" radius="0.3" result="thick"/><feComposite in="thick" in2="bigA" operator="in" result="thickPart"/><feMerge result="body"><feMergeNode in="SourceGraphic"/><feMergeNode in="thickPart"/></feMerge><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="fine"/><feColorMatrix in="fine" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.3" result="fineA"/><feComposite in="body" in2="fineA" operator="in"/></filter><filter id="rr-stamp-f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.2" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter></defs></svg><div class="rr-col" data-side="L" data-base="110000" data-prem="[130000, 200000, 300000, 350000, 370000, 400000, 360000, 380000, 400000]" style="left:416px"><div class="rr-panel"><div class="rr-frame"><div class="rr-emboss">BTS WORLD TOUR 2019<small>RESALE RECEIPT PRINTER</small></div><div class="rr-feed"><div class="rr-wrap"><div class="rr-paper"><div class="rr-ink"><div class="rr-head"><p class="rr-event">BTS WORLD TOUR 2019</p><p class="rr-title">RECEIPT</p><p class="rr-meta">2019.05  잠실종합운동장  No.0027</p></div><p class="rr-rule">- - - - - - - - - - - - - - - - - - - - </p><div class="rr-cols"><span>품목</span><span>금액</span></div><div class="rr-line rr-item"><span>BTS 콘서트 R석</span><i>............................................................</i><b>110,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">130,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">200,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">300,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">350,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">370,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">400,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">360,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">380,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">400,000</b></div><p class="rr-rule rr-dbl">= = = = = = = = = = = = = = = = = = = = <br>= = = = = = = = = = = = = = = = = = = = </p><div class="rr-total"><span>합계</span><b class="rr-red">₩3,000,000</b></div><div class="rr-mult"><span>정가 대비</span><b>× 27.3</b></div><div class="rr-barcode" style="background:linear-gradient(90deg,#2B2F3A 0.00%,#2B2F3A 1.24%,transparent 1.24%,transparent 2.50%,#2B2F3A 2.50%,#2B2F3A 4.44%,transparent 4.44%,transparent 5.09%,#2B2F3A 5.09%,#2B2F3A 6.71%,transparent 6.71%,transparent 7.86%,#2B2F3A 7.86%,#2B2F3A 9.32%,transparent 9.32%,transparent 9.75%,#2B2F3A 9.75%,#2B2F3A 10.19%,transparent 10.19%,transparent 10.95%,#2B2F3A 10.95%,#2B2F3A 12.55%,transparent 12.55%,transparent 13.15%,#2B2F3A 13.15%,#2B2F3A 14.35%,transparent 14.35%,transparent 15.03%,#2B2F3A 15.03%,#2B2F3A 16.79%,transparent 16.79%,transparent 18.22%,#2B2F3A 18.22%,#2B2F3A 19.26%,transparent 19.26%,transparent 20.76%,#2B2F3A 20.76%,#2B2F3A 21.26%,transparent 21.26%,transparent 22.54%,#2B2F3A 22.54%,#2B2F3A 24.34%,transparent 24.34%,transparent 24.82%,#2B2F3A 24.82%,#2B2F3A 26.35%,transparent 26.35%,transparent 27.32%,#2B2F3A 27.32%,#2B2F3A 29.25%,transparent 29.25%,transparent 29.80%,#2B2F3A 29.80%,#2B2F3A 31.06%,transparent 31.06%,transparent 32.42%,#2B2F3A 32.42%,#2B2F3A 33.84%,transparent 33.84%,transparent 34.51%,#2B2F3A 34.51%,#2B2F3A 35.05%,transparent 35.05%,transparent 36.47%,#2B2F3A 36.47%,#2B2F3A 37.63%,transparent 37.63%,transparent 39.13%,#2B2F3A 39.13%,#2B2F3A 39.75%,transparent 39.75%,transparent 41.03%,#2B2F3A 41.03%,#2B2F3A 42.73%,transparent 42.73%,transparent 44.13%,#2B2F3A 44.13%,#2B2F3A 44.56%,transparent 44.56%,transparent 45.31%,#2B2F3A 45.31%,#2B2F3A 45.79%,transparent 45.79%,transparent 46.99%,#2B2F3A 46.99%,#2B2F3A 47.96%,transparent 47.96%,transparent 49.41%,#2B2F3A 49.41%,#2B2F3A 50.41%,transparent 50.41%,transparent 51.64%,#2B2F3A 51.64%,#2B2F3A 53.43%,transparent 53.43%,transparent 54.02%,#2B2F3A 54.02%,#2B2F3A 55.31%,transparent 55.31%,transparent 56.76%,#2B2F3A 56.76%,#2B2F3A 58.00%,transparent 58.00%,transparent 58.73%,#2B2F3A 58.73%,#2B2F3A 59.56%,transparent 59.56%,transparent 60.80%,#2B2F3A 60.80%,#2B2F3A 61.51%,transparent 61.51%,transparent 62.54%,#2B2F3A 62.54%,#2B2F3A 63.83%,transparent 63.83%,transparent 64.79%,#2B2F3A 64.79%,#2B2F3A 65.40%,transparent 65.40%,transparent 66.49%,#2B2F3A 66.49%,#2B2F3A 68.35%,transparent 68.35%,transparent 69.04%,#2B2F3A 69.04%,#2B2F3A 69.97%,transparent 69.97%,transparent 71.36%,#2B2F3A 71.36%,#2B2F3A 72.68%,transparent 72.68%,transparent 73.31%,#2B2F3A 73.31%,#2B2F3A 73.73%,transparent 73.73%,transparent 74.93%,#2B2F3A 74.93%,#2B2F3A 75.89%,transparent 75.89%,transparent 76.75%,#2B2F3A 76.75%,#2B2F3A 77.58%,transparent 77.58%,transparent 78.64%,#2B2F3A 78.64%,#2B2F3A 80.21%,transparent 80.21%,transparent 80.88%,#2B2F3A 80.88%,#2B2F3A 81.40%,transparent 81.40%,transparent 82.89%,#2B2F3A 82.89%,#2B2F3A 84.74%,transparent 84.74%,transparent 85.07%,#2B2F3A 85.07%,#2B2F3A 86.37%,transparent 86.37%,transparent 87.49%,#2B2F3A 87.49%,#2B2F3A 88.54%,transparent 88.54%,transparent 89.71%,#2B2F3A 89.71%,#2B2F3A 91.65%,transparent 91.65%,transparent 92.66%,#2B2F3A 92.66%,#2B2F3A 93.69%,transparent 93.69%,transparent 94.22%,#2B2F3A 94.22%,#2B2F3A 95.02%,transparent 95.02%,transparent 95.50%,#2B2F3A 95.50%,#2B2F3A 96.08%,transparent 96.08%,transparent 96.63%,#2B2F3A 96.63%,#2B2F3A 98.38%,transparent 98.38%,transparent 99.33%,#2B2F3A 99.33%,#2B2F3A 101.01%,transparent 101.01%,transparent 102.42%)"></div><div class="rr-no">2019-0027</div></div><div class="rr-stamp"><p class="rr-s1">STOP</p><p class="rr-s2">×27.3</p><p class="rr-s3">실제 재판매가</p></div></div></div></div><div class="rr-slot"><div class="rr-slit"></div><div class="rr-bar"></div><svg class="rr-clip l" viewBox="0 0 76 30" aria-hidden="true"><path d="M0 4 Q0 0 4 0 H76 V14 C66 14 62 26 52 26 C42 26 40 16 30 16 C20 16 18 28 8 28 C3 28 0 25 0 21 Z" fill="url(#rr-rubber)"/><path d="M2 3 H74" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg><svg class="rr-clip r" viewBox="0 0 76 30" aria-hidden="true"><path d="M0 4 Q0 0 4 0 H76 V14 C66 14 62 26 52 26 C42 26 40 16 30 16 C20 16 18 28 8 28 C3 28 0 25 0 21 Z" fill="url(#rr-rubber)"/><path d="M2 3 H74" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg></div></div></div></div><div class="rr-col" data-side="R" data-base="110000" data-prem="[250000, 300000, 340000, 380000, 420000]" style="left:1084px"><div class="rr-panel"><div class="rr-frame"><div class="rr-emboss">SEVENTEEN FAN MEETING 2025<small>RESALE RECEIPT PRINTER</small></div><div class="rr-feed"><div class="rr-wrap"><div class="rr-paper"><div class="rr-ink"><div class="rr-head"><p class="rr-event">SEVENTEEN FAN MEETING 2025</p><p class="rr-title">RECEIPT</p><p class="rr-meta">2025  팬미팅  No.0412</p></div><p class="rr-rule">- - - - - - - - - - - - - - - - - - - - </p><div class="rr-cols"><span>품목</span><span>금액</span></div><div class="rr-line rr-item"><span>세븐틴 팬미팅</span><i>............................................................</i><b>110,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">250,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">300,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">340,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">380,000</b></div><div class="rr-line rr-row"><span class="rr-red"><em>+</em>웃돈</span><i>............................................................</i><b class="rr-red">420,000</b></div><p class="rr-rule rr-dbl">= = = = = = = = = = = = = = = = = = = = <br>= = = = = = = = = = = = = = = = = = = = </p><div class="rr-total"><span>합계</span><b class="rr-red">₩1,800,000</b></div><div class="rr-mult"><span>정가 대비</span><b>× 16.4</b></div><div class="rr-barcode" style="background:linear-gradient(90deg,#2B2F3A 0.00%,#2B2F3A 1.28%,transparent 1.28%,transparent 1.74%,#2B2F3A 1.74%,#2B2F3A 3.27%,transparent 3.27%,transparent 3.94%,#2B2F3A 3.94%,#2B2F3A 5.84%,transparent 5.84%,transparent 6.37%,#2B2F3A 6.37%,#2B2F3A 7.99%,transparent 7.99%,transparent 8.49%,#2B2F3A 8.49%,#2B2F3A 10.43%,transparent 10.43%,transparent 11.78%,#2B2F3A 11.78%,#2B2F3A 12.35%,transparent 12.35%,transparent 13.43%,#2B2F3A 13.43%,#2B2F3A 14.18%,transparent 14.18%,transparent 15.10%,#2B2F3A 15.10%,#2B2F3A 16.86%,transparent 16.86%,transparent 17.34%,#2B2F3A 17.34%,#2B2F3A 18.09%,transparent 18.09%,transparent 18.48%,#2B2F3A 18.48%,#2B2F3A 18.98%,transparent 18.98%,transparent 19.88%,#2B2F3A 19.88%,#2B2F3A 20.54%,transparent 20.54%,transparent 20.99%,#2B2F3A 20.99%,#2B2F3A 22.51%,transparent 22.51%,transparent 23.16%,#2B2F3A 23.16%,#2B2F3A 24.10%,transparent 24.10%,transparent 24.81%,#2B2F3A 24.81%,#2B2F3A 26.55%,transparent 26.55%,transparent 27.18%,#2B2F3A 27.18%,#2B2F3A 28.62%,transparent 28.62%,transparent 30.04%,#2B2F3A 30.04%,#2B2F3A 31.35%,transparent 31.35%,transparent 31.99%,#2B2F3A 31.99%,#2B2F3A 32.61%,transparent 32.61%,transparent 33.70%,#2B2F3A 33.70%,#2B2F3A 34.38%,transparent 34.38%,transparent 35.16%,#2B2F3A 35.16%,#2B2F3A 36.87%,transparent 36.87%,transparent 38.10%,#2B2F3A 38.10%,#2B2F3A 38.95%,transparent 38.95%,transparent 39.69%,#2B2F3A 39.69%,#2B2F3A 40.55%,transparent 40.55%,transparent 41.20%,#2B2F3A 41.20%,#2B2F3A 42.39%,transparent 42.39%,transparent 42.83%,#2B2F3A 42.83%,#2B2F3A 43.42%,transparent 43.42%,transparent 43.90%,#2B2F3A 43.90%,#2B2F3A 44.82%,transparent 44.82%,transparent 45.76%,#2B2F3A 45.76%,#2B2F3A 46.68%,transparent 46.68%,transparent 47.49%,#2B2F3A 47.49%,#2B2F3A 49.13%,transparent 49.13%,transparent 50.37%,#2B2F3A 50.37%,#2B2F3A 51.44%,transparent 51.44%,transparent 52.81%,#2B2F3A 52.81%,#2B2F3A 53.21%,transparent 53.21%,transparent 54.21%,#2B2F3A 54.21%,#2B2F3A 55.70%,transparent 55.70%,transparent 56.49%,#2B2F3A 56.49%,#2B2F3A 57.57%,transparent 57.57%,transparent 58.18%,#2B2F3A 58.18%,#2B2F3A 59.81%,transparent 59.81%,transparent 60.34%,#2B2F3A 60.34%,#2B2F3A 61.64%,transparent 61.64%,transparent 62.80%,#2B2F3A 62.80%,#2B2F3A 64.53%,transparent 64.53%,transparent 65.94%,#2B2F3A 65.94%,#2B2F3A 66.60%,transparent 66.60%,transparent 67.09%,#2B2F3A 67.09%,#2B2F3A 67.93%,transparent 67.93%,transparent 69.23%,#2B2F3A 69.23%,#2B2F3A 70.56%,transparent 70.56%,transparent 71.74%,#2B2F3A 71.74%,#2B2F3A 72.83%,transparent 72.83%,transparent 73.76%,#2B2F3A 73.76%,#2B2F3A 75.73%,transparent 75.73%,transparent 76.50%,#2B2F3A 76.50%,#2B2F3A 77.59%,transparent 77.59%,transparent 78.67%,#2B2F3A 78.67%,#2B2F3A 80.46%,transparent 80.46%,transparent 81.84%,#2B2F3A 81.84%,#2B2F3A 83.09%,transparent 83.09%,transparent 83.44%,#2B2F3A 83.44%,#2B2F3A 83.99%,transparent 83.99%,transparent 84.32%,#2B2F3A 84.32%,#2B2F3A 84.73%,transparent 84.73%,transparent 85.80%,#2B2F3A 85.80%,#2B2F3A 86.79%,transparent 86.79%,transparent 87.20%,#2B2F3A 87.20%,#2B2F3A 88.89%,transparent 88.89%,transparent 89.91%,#2B2F3A 89.91%,#2B2F3A 91.13%,transparent 91.13%,transparent 92.43%,#2B2F3A 92.43%,#2B2F3A 92.99%,transparent 92.99%,transparent 93.83%,#2B2F3A 93.83%,#2B2F3A 95.16%,transparent 95.16%,transparent 96.04%,#2B2F3A 96.04%,#2B2F3A 96.79%,transparent 96.79%,transparent 98.02%,#2B2F3A 98.02%,#2B2F3A 99.80%,transparent 99.80%,transparent 101.29%)"></div><div class="rr-no">2025-0412</div></div><div class="rr-stamp"><p class="rr-s1">STOP</p><p class="rr-s2">×16.4</p><p class="rr-s3">실제 재판매가</p></div></div></div></div><div class="rr-slot"><div class="rr-slit"></div><div class="rr-bar"></div><svg class="rr-clip l" viewBox="0 0 76 30" aria-hidden="true"><path d="M0 4 Q0 0 4 0 H76 V14 C66 14 62 26 52 26 C42 26 40 16 30 16 C20 16 18 28 8 28 C3 28 0 25 0 21 Z" fill="url(#rr-rubber)"/><path d="M2 3 H74" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg><svg class="rr-clip r" viewBox="0 0 76 30" aria-hidden="true"><path d="M0 4 Q0 0 4 0 H76 V14 C66 14 62 26 52 26 C42 26 40 16 30 16 C20 16 18 28 8 28 C3 28 0 25 0 21 Z" fill="url(#rr-rubber)"/><path d="M2 3 H74" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg></div></div></div></div></div>
     </section>
 
-    <!-- 12. 일반 예매 vs 매크로 -->
-    <section class="story-frame paper ticket-scene" id="frame-20" aria-labelledby="scene12-title">
-      <h2 class="scene__title" id="scene12-title">당신이 한 장을 예매하는 동안, 매크로는 몇 장을 가져갈까요?</h2>
+    <!-- 11. 일반 예매 vs 매크로 -->
+    <section class="story-frame paper ticket-scene" id="frame-20" aria-labelledby="scene11-title">
+      <h2 class="scene__title" id="scene11-title">당신이 한 장을 예매하는 동안, 매크로는 몇 장을 가져갈까요?</h2>
       <input class="tk-cap-input" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="보안문자 입력">
     </section>
 
-    <!-- 13. 양도와 암표의 구분 -->
-    <section class="story-frame paper law-scene" id="frame-27" data-lock="900" aria-labelledby="scene13-title">
-      <h2 class="scene__title" id="scene13-title">일반적인 티켓 양도와 암표는 어떻게 구분될까?</h2>
+    <!-- 12. 양도와 암표의 구분 -->
+    <section class="story-frame paper law-scene" id="frame-27" data-lock="900" aria-labelledby="scene12-title">
+      <h2 class="scene__title" id="scene12-title">일반적인 티켓 양도와 암표는 어떻게 구분될까?</h2>
     </section>
 
-    <!-- 14. 처벌 기준 -->
-    <section class="story-frame paper steps-scene" id="frame-28" data-lock="1000" aria-labelledby="scene14-title">
-      <h2 class="scene__title" id="scene14-title">처벌 여부를 가르는 주요 기준</h2>
+    <!-- 13. 처벌 기준 -->
+    <section class="story-frame paper steps-scene" id="frame-28" data-lock="1000" aria-labelledby="scene13-title">
+      <h2 class="scene__title" id="scene13-title">처벌 여부를 가르는 주요 기준</h2>
     </section>
 
-    <!-- 15. 거래 조건 체크 -->
-    <section class="story-frame paper check-scene" id="frame-29" aria-labelledby="scene15-title">
-      <h2 class="scene__title" id="scene15-title">거래 조건을 직접 체크해 보세요</h2>
+    <!-- 14. 거래 조건 체크 -->
+    <section class="story-frame paper check-scene" id="frame-29" aria-labelledby="scene14-title">
+      <h2 class="scene__title" id="scene14-title">거래 조건을 직접 체크해 보세요</h2>
     </section>
 
-    <!-- 16. 규제 이후 플랫폼 -->
-    <section class="story-frame paper scene-slider" id="frame-34" data-lock="1400" data-scene="platform-shift" aria-labelledby="scene16-title">
-      <h2 class="scene__title" id="scene16-title">규제가 강화되면 암표는 사라질까?</h2>
+    <!-- 15. 규제 이후 플랫폼 -->
+    <section class="story-frame paper scene-slider" id="frame-34" data-lock="1400" data-scene="platform-shift" aria-labelledby="scene15-title">
+      <h2 class="scene__title" id="scene15-title">규제가 강화되면 암표는 사라질까?</h2>
       <input class="scene-slider__range" type="range" min="0" max="1000" step="1" value="0" aria-label="연도 슬라이더 (2025 에서 2026)" aria-valuetext="2025년">
-      <button class="scene-slider__rewind" type="button" aria-label="2025로 되감기"></button>
+      <button class="scene-slider__rewind" type="button" aria-label="2026으로"></button>
     </section>
 
-    <!-- 17. 재판매의 목적 -->
-    <section class="story-frame paper resale-scene" id="frame-37" data-lock="1800" aria-labelledby="scene17-title">
-      <h2 class="scene__title" id="scene17-title">티켓 재판매 자체를 막으면 해결될까?</h2>
+    <!-- 16. 재판매의 목적 -->
+    <section class="story-frame paper resale-scene" id="frame-37" data-lock="1800" aria-labelledby="scene16-title">
+      <h2 class="scene__title" id="scene16-title">티켓 재판매 자체를 막으면 해결될까?</h2>
     </section>
 
-    <!-- 18. 비공식 거래의 우려 -->
-    <section class="story-frame paper concern-scene" id="frame-38" aria-labelledby="scene18-title">
-      <h2 class="scene__title" id="scene18-title">비공식 거래가 늘어났을 때 우려점</h2>
+    <!-- 17. 비공식 거래의 우려 -->
+    <section class="story-frame paper concern-scene" id="frame-38" aria-labelledby="scene17-title">
+      <h2 class="scene__title" id="scene17-title">비공식 거래가 늘어났을 때 우려점</h2>
     </section>
 
-    <!-- 19. 다시 판단 / CASE A -->
-    <section class="story-frame paper choice-scene rejudge-scene" id="frame-39" data-case="A" aria-labelledby="scene19-title">
-      <h2 class="scene__title" id="scene19-title">이제 당신은 어디서부터 암표라고 생각하나요? (CASE A)</h2>
+    <!-- 18. 다시 판단 / CASE A -->
+    <section class="story-frame paper choice-scene rejudge-scene" id="frame-39" data-case="A" aria-labelledby="scene18-title">
+      <h2 class="scene__title" id="scene18-title">이제 당신은 어디서부터 암표라고 생각하나요? (CASE A)</h2>
     </section>
 
-    <!-- 20. 다시 판단 / CASE A 결과 -->
-    <section class="story-frame paper choice-scene rejudge-scene" id="frame-40" data-case="A" aria-labelledby="scene20-title">
-      <h2 class="scene__title" id="scene20-title">CASE A - 판단이 바뀌었나요?</h2>
+    <!-- 19. 다시 판단 / CASE A 결과 -->
+    <section class="story-frame paper choice-scene rejudge-scene" id="frame-40" data-case="A" aria-labelledby="scene19-title">
+      <h2 class="scene__title" id="scene19-title">CASE A - 판단이 바뀌었나요?</h2>
     </section>
 
-    <!-- 21. 다시 판단 / CASE B -->
-    <section class="story-frame paper choice-scene rejudge-scene" id="frame-41" data-case="B" aria-labelledby="scene21-title">
-      <h2 class="scene__title" id="scene21-title">이제 당신은 어디서부터 암표라고 생각하나요? (CASE B)</h2>
+    <!-- 20. 다시 판단 / CASE B -->
+    <section class="story-frame paper choice-scene rejudge-scene" id="frame-41" data-case="B" aria-labelledby="scene20-title">
+      <h2 class="scene__title" id="scene20-title">이제 당신은 어디서부터 암표라고 생각하나요? (CASE B)</h2>
     </section>
 
-    <!-- 22. 다시 판단 / CASE B 결과 -->
-    <section class="story-frame paper choice-scene rejudge-scene" id="frame-42" data-case="B" aria-labelledby="scene22-title">
-      <h2 class="scene__title" id="scene22-title">CASE B - 판단이 바뀌었나요?</h2>
+    <!-- 21. 다시 판단 / CASE B 결과 -->
+    <section class="story-frame paper choice-scene rejudge-scene" id="frame-42" data-case="B" aria-labelledby="scene21-title">
+      <h2 class="scene__title" id="scene21-title">CASE B - 판단이 바뀌었나요?</h2>
     </section>
 
-    <!-- 23. 마무리 -->
-    <section class="story-frame paper paper-end tear-scene" id="frame-43" aria-labelledby="scene23-title">
-      <h2 class="scene__title" id="scene23-title">같은 티켓이라도 어떻게 사고 어떻게 파느냐에 따라 암표가 됩니다.</h2>
+    <!-- 22. 마무리 -->
+    <section class="story-frame paper paper-end tear-scene" id="frame-43" aria-labelledby="scene22-title">
+      <h2 class="scene__title" id="scene22-title">같은 티켓이라도 어떻게 사고 어떻게 파느냐에 따라 암표가 됩니다.</h2>
     </section>
 
   </main>
 
   <script src="images/three.min.js" defer></script>
-  <script src="images/ticket-tex.js?v=11290716" defer></script>
-  <script src="images/scene-art.js?v=11290716" defer></script>
-  <script src="script.js?v=11290716" defer></script>
+  <script src="images/ticket-tex.js?v=12032003" defer></script>
+  <script src="images/scene-art.js?v=12032003" defer></script>
+  <script src="script.js?v=12032003" defer></script>
 </body>
 </html>
