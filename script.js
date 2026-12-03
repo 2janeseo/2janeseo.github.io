@@ -654,6 +654,10 @@
       hit2.setAttribute('data-off', '0'); hit2.setAttribute('tabindex', '0');
       hint2.setAttribute('opacity', '1'); hint2.classList.add('pulse');
     }
+    // 새로고침하면 늘 맨 처음 초대장 화면에서 시작
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) window.location.reload(); });
     var root = document.documentElement;
     root.classList.add('intro-lock');
     function unlock() { root.classList.remove('intro-lock'); }
@@ -911,7 +915,7 @@
 
   function play(scene, done) {
     if (!scene) return;
-    if (played || reduce) { window.scrollTo(0, sceneY(scene)); if (done) done(); return; }
+    if (played || reduce) { printed(); window.scrollTo(0, sceneY(scene)); if (done) done(); return; }
     played = true;
     preload();
     lockInput(true);
@@ -1014,7 +1018,7 @@
       }
     }
 
-    function finish() { onScrollIntent = null; ov.remove(); lockInput(false); if (done) done(); }
+    function finish() { onScrollIntent = null; printed(); ov.remove(); lockInput(false); if (done) done(); }
 
     var TIP = 64;
 
@@ -1063,6 +1067,12 @@
       else { strip.onload = wait; strip.onerror = finish; }
     }, 1300);
   }
+
+  function printed() { document.documentElement.classList.add('is-printed'); }
+  window.addEventListener('scroll', function () {
+    var f = document.getElementById('frame-03');
+    if (f && !document.querySelector('.pi-cover') && f.getBoundingClientRect().top < window.innerHeight * 0.5) printed();
+  }, { passive: true });
 
   function machineBg() {
     var first = document.getElementById('frame-03'), story = first && first.parentNode;
@@ -3529,6 +3539,26 @@
 
     var S = { phase: 'idle', cut: 0, t0: 0 }, visible = false, raf = 0, auto = 0, down = null;
 
+    function A(el, n, v) {
+      var c = el.__a || (el.__a = {});
+      if (c[n] !== v) { c[n] = v; el.setAttribute(n, v); }
+    }
+
+    var fx = hint.ownerSVGElement;
+    if (fx) {
+      var layer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      layer.setAttribute('class', 'fx-layer tr-hint-layer');
+      layer.setAttribute('viewBox', fx.getAttribute('viewBox'));
+      if (fx.getAttribute('preserveAspectRatio')) layer.setAttribute('preserveAspectRatio', fx.getAttribute('preserveAspectRatio'));
+      layer.setAttribute('aria-hidden', 'true');
+      var cl = hint, m = new DOMMatrix();
+      for (var pn = hint.parentNode; pn && pn !== fx; pn = pn.parentNode) if (pn.transform && pn.transform.baseVal.consolidate()) m = pn.transform.baseVal.consolidate().matrix.multiply(m);
+      var wrap = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      wrap.setAttribute('transform', 'matrix(' + [m.a, m.b, m.c, m.d, m.e, m.f].join(' ') + ')');
+      fx.parentNode.insertBefore(layer, fx.nextSibling);
+      layer.appendChild(wrap); wrap.appendChild(cl);
+    }
+
     function cutX(c) { return X0 + (X1 - X0) * c; }
     // 잘린 자리: 들쭉날쭉한 틈
     function slitPath(c) {
@@ -3546,42 +3576,42 @@
     function draw(now) {
       var s = now / 1000;
       if (S.phase === 'idle') {
-        top.setAttribute('transform', '');
-        bottom.setAttribute('transform', bottomPose(S.cut, 0, 0));
+        A(top, 'transform', '');
+        A(bottom, 'transform', bottomPose(S.cut, 0, 0));
         var nudge = reduce ? 0 : Math.max(0, Math.sin(s * 3.2)) * 6;
-        hint.setAttribute('transform', 'translate(' + (cutX(S.cut) - X0 + nudge).toFixed(2) + ' ' + (2.5 * S.cut).toFixed(2) + ')');
-        hint.setAttribute('opacity', down ? '0' : '1');
-        holes.setAttribute('opacity', (1 - clamp(S.cut * 12)).toFixed(3));
-        slit.setAttribute('d', slitPath(S.cut));
-        slit.setAttribute('opacity', '1');
-        grab.setAttribute('x', (cutX(S.cut) - 40).toFixed(1));
+        A(hint, 'transform', 'translate(' + (cutX(S.cut) - X0 + nudge).toFixed(2) + ' ' + (2.5 * S.cut).toFixed(2) + ')');
+        A(hint, 'opacity', down ? '0' : '1');
+        A(holes, 'opacity', (1 - clamp(S.cut * 12)).toFixed(3));
+        A(slit, 'd', slitPath(S.cut));
+        A(slit, 'opacity', '1');
+        A(grab, 'x', (cutX(S.cut) - 40).toFixed(1));
         return;
       }
       var t = reduce ? 4000 : now - S.t0;
       var e = easeOut(seg(t, 0, TEAR_MS)), k = back(seg(t, 0, TEAR_MS));
-      top.setAttribute('transform', 'translate(0 ' + (-TOP_UP * easeOut(seg(t, 0, TEAR_MS * 0.8))).toFixed(2) + ')');
+      A(top, 'transform', 'translate(0 ' + (-TOP_UP * easeOut(seg(t, 0, TEAR_MS * 0.8))).toFixed(2) + ')');
       // 도장이 찍히는 순간 아래 조각이 살짝 흔들림
       var hit = seg(t, STAMP_AT + STAMP_MS, STAMP_AT + STAMP_MS + 180), jig = hit > 0 && hit < 1 ? Math.sin(hit * 30) * 3 * (1 - hit) : 0;
-      bottom.setAttribute('transform', 'translate(0 ' + jig.toFixed(2) + ') ' + bottomPose(S.cut, e, k));
-      extras.setAttribute('transform', 'translate(0 ' + (20 + jig).toFixed(2) + ')');
-      hint.setAttribute('opacity', '0');
-      holes.setAttribute('opacity', '0');
-      slit.setAttribute('opacity', (1 - seg(t, 0, 200)).toFixed(3));
+      A(bottom, 'transform', 'translate(0 ' + jig.toFixed(2) + ') ' + bottomPose(S.cut, e, k));
+      A(extras, 'transform', 'translate(0 ' + (20 + jig).toFixed(2) + ')');
+      A(hint, 'opacity', '0');
+      A(holes, 'opacity', '0');
+      A(slit, 'opacity', (1 - seg(t, 0, 200)).toFixed(3));
       bits.forEach(function (b, i) {
         var d = easeOut(seg(t, 80 + i * 18, 700 + i * 18));
         var fx = Math.sin(s * 1.3 + i * 1.7) * 5 * d, fy = Math.cos(s * 1.0 + i * 2.1) * 4 * d;
-        b.g.setAttribute('transform', 'translate(' + fx.toFixed(2) + ' ' + ((LINE_Y - b.cy) * (1 - d) + fy).toFixed(2) + ')');
-        b.g.setAttribute('opacity', (b.op * d).toFixed(3));
+        A(b.g, 'transform', 'translate(' + fx.toFixed(2) + ' ' + ((LINE_Y - b.cy) * (1 - d) + fy).toFixed(2) + ')');
+        A(b.g, 'opacity', (b.op * d).toFixed(3));
       });
       var a = seg(t, STAMP_AT, STAMP_AT + STAMP_MS), ea = a * a;
       var sc = 1 + 1.3 * (1 - ea), rot = -10 * (1 - ea);
-      stamp.setAttribute('opacity', (sop * clamp(a * 2.5)).toFixed(3));
-      stamp.setAttribute('transform', 'translate(' + scx + ' ' + scy + ') rotate(' + rot.toFixed(2) + ') scale(' + sc.toFixed(3) + ') translate(' + (-scx) + ' ' + (-scy) + ')');
+      A(stamp, 'opacity', (sop * clamp(a * 2.5)).toFixed(3));
+      A(stamp, 'transform', 'translate(' + scx + ' ' + scy + ') rotate(' + rot.toFixed(2) + ') scale(' + sc.toFixed(3) + ') translate(' + (-scx) + ' ' + (-scy) + ')');
       var bt = easeOut(seg(t, BTN_AT, BTN_AT + 450));
       btns.forEach(function (b, i) {
         var bb = easeOut(seg(t, BTN_AT + i * 120, BTN_AT + i * 120 + 450));
-        b.setAttribute('opacity', bb.toFixed(3));
-        b.setAttribute('data-off', bt > 0.5 ? '0' : '1');
+        A(b, 'opacity', bb.toFixed(3));
+        A(b, 'data-off', bt > 0.5 ? '0' : '1');
       });
     }
 

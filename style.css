@@ -1340,8 +1340,12 @@ body {
   box-shadow: 0 -6px 10px rgba(0, 0, 0, .25)
 }
 
-.intro-lock .machine-bg {
+.machine-bg {
   visibility: hidden
+}
+
+.is-printed .machine-bg {
+  visibility: visible
 }
 
 #frame-01 {
