@@ -13,10 +13,16 @@ body {
   background: #222c3f
 }
 
+html,
+body {
+  overflow-x: clip
+}
+
 .story {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+  --sw: min(100vh * 1.84, 142vw);
+  width: var(--sw);
+  max-width: none;
+  margin: 0 0 0 calc(50% - var(--sw) / 2);
   padding: 0
 }
 
@@ -50,12 +56,6 @@ body {
   pointer-events: visiblePainted
 }
 
-@media(max-width:1200px) {
-  .story {
-    max-width: 100%
-  }
-}
-
 /* 숨김 */
 
 .story-frame[hidden] {
@@ -75,8 +75,9 @@ body {
   padding: 0;
   left: calc((568 - 16) / 1920 * 100%);
   width: calc((1362 - 568 + 32) / 1920 * 100%);
-  top: calc((932 - 16) / 1080 * 100%);
-  height: calc(32 / 1080 * 100%);
+  top: calc((932 - 20) / 1080 * 100%);
+  height: calc(40 / 1080 * 100%);
+  /* 누르는 영역 24px 이상 */
   opacity: 0;
   cursor: grab;
   touch-action: none;
@@ -164,7 +165,7 @@ body {
 
 /* 키보드 포커스 표시 */
 .choice-scene .cq-option:focus-visible .cq-hit {
-  stroke: #3FC6E2;
+  stroke: #18718A;
   stroke-width: 3;
   stroke-dasharray: 6 6
 }
@@ -297,7 +298,7 @@ body {
 }
 
 .fx-layer .ag-hit:focus-visible {
-  stroke: #3FC6E2;
+  stroke: #18718A;
   stroke-width: 2;
   stroke-dasharray: 4 4
 }
@@ -574,7 +575,7 @@ body {
 }
 
 .tear-scene .tr-btn:focus-visible path {
-  stroke: #3FC6E2;
+  stroke: #18718A;
   stroke-width: 2.5
 }
 
@@ -621,7 +622,7 @@ body {
 }
 
 .check-scene .ck-hit:focus-visible {
-  stroke: #3FC6E2;
+  stroke: #18718A;
   stroke-width: 2;
   stroke-dasharray: 5 5
 }
@@ -954,7 +955,7 @@ body {
 
   0%,
   100% {
-    fill: #3FC6E2;
+    fill: #1B7A92;
     stroke: rgba(255, 255, 255, .85);
     stroke-width: 3
   }
@@ -2213,6 +2214,11 @@ body {
   font-family: 'Noto Sans KR', sans-serif;
   font-size: 8.5px;
   font-weight: 700
+}
+
+/* 장면 사이 1px 틈 줄 없애기 */
+.story-frame+.story-frame {
+  margin-top: -1px
 }
 
 /* 장면 제목 (화면에서는 숨김) */

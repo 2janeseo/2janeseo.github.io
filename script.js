@@ -263,6 +263,8 @@
   });
 })();
 
+window.addEventListener('scroll', function () { if (window.scrollX) window.scrollTo(0, window.scrollY); }, { passive: true });
+
 
 // 3. 3D 초대장
 (function () {
@@ -670,9 +672,9 @@
       var next = document.getElementById('frame-03');
       function showNext() {
         if (window.PrintIntro) window.PrintIntro.play(next);
-        else setTimeout(function () { next.scrollIntoView({ block: 'center' }); }, 60);
+        else setTimeout(function () { next.scrollIntoView({ block: 'center', inline: 'nearest' }); window.scrollTo(0, window.scrollY); }, 60);
       }
-      if (reduce || !next || !document.body.animate) { unlock(); if (next) next.scrollIntoView(); entering = false; return; }
+      if (reduce || !next || !document.body.animate) { unlock(); if (next) { next.scrollIntoView({ inline: 'nearest' }); window.scrollTo(0, window.scrollY); } entering = false; return; }
       var img = tm.querySelectorAll('image'); img = img[img.length - 1];
       var r = img.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
       if (window.Ticket3D && window.Ticket3D.supported()) {
@@ -1349,6 +1351,7 @@
     post.setAttribute('opacity', '0.55');
 
     var cover = el('g', { 'class': 'rp-cover', role: 'button', tabindex: '0', 'aria-label': '티켓 재판매글 보러가기' }, root);
+    if (post.getAttribute('transform')) cover.setAttribute('transform', post.getAttribute('transform'));
     el('rect', { x: CARD.x, y: CARD.y, width: CARD.w, height: CARD.h, rx: 14, fill: '#F6EEF6', 'fill-opacity': '0.35', stroke: '#364E7B', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, cover);
     var cx = CARD.x + CARD.w / 2, cy = CARD.y + CARD.h / 2;
     var btn = el('g', { 'class': 'rp-btn' }, cover);
@@ -1492,7 +1495,7 @@
     for (k = 0; k < v.lines.length; k++) {
       var y = v.lines[k][0], cuts = v.lines[k][1];
       var take = Math.min(Math.max(left, 0), cuts.length);
-      v.rects[k].setAttribute('width', take > 0 ? (cuts[take - 1] - v.x0 + 2).toFixed(1) : '0');
+      v.rects[k].setAttribute('width', take > 0 ? (cuts[take - 1] - v.x0 + 6).toFixed(1) : '0');
       if (take > 0) { cx = cuts[take - 1]; cy = y; }
       left -= take;
     }
@@ -1581,11 +1584,46 @@
       }
       voices.forEach(function (v) { v.onDone = check; });
       window.addEventListener('scenelock', function () {
+        if (free) return;
         var k = Math.max(0, Math.ceil(Math.min(1, window.sceneLock(scene) / 0.9) * steps - 0.15));
         if (k <= set1.length) { apply(set2, 0); apply(set1, k); showPill('1'); }
         else { apply(set1, 0); apply(set2, k - set1.length - 1); showPill('2'); }
         check();
       });
+
+      var free = false, inView = false, swT = 0, tAcc = 0;
+      function centered() {
+        var r = scene.getBoundingClientRect();
+        return Math.abs(r.top + r.height / 2 - window.innerHeight / 2) < 60;
+      }
+      function showSet(set) {
+        if (set === '1') { apply(set2, 0); apply(set1, set1.length); }
+        else { apply(set1, 0); apply(set2, set2.length); }
+        showPill(set);
+      }
+      window.addEventListener('scroll', function () {
+        var c = centered();
+        if (!free) free = !c && window.sceneLock(scene) >= 1;
+        else if (c && !inView) showSet('1');
+        inView = c;
+      }, { passive: true });
+      var take = window.sceneLockTake;
+      window.sceneLockTake = function (dy, fresh) {
+        if (free && centered() && set2.length) {
+          var now = performance.now();
+          var can = (dy > 0 && cur === '1') || (dy < 0 && cur === '2');
+          if (fresh === 'touch') {
+            if (!can) return false;
+            if (tAcc * dy < 0) tAcc = 0;
+            tAcc += dy;
+            if (Math.abs(tAcc) >= 90) { tAcc = 0; showSet(dy > 0 ? '2' : '1'); }
+            return true;
+          }
+          if (!fresh && now - swT < 800) return true;
+          if (fresh && can) { swT = now; showSet(dy > 0 ? '2' : '1'); return true; }
+        }
+        return take ? take(dy, fresh) : false;
+      };
       return;
     }
     if (!('IntersectionObserver' in window)) { voices.forEach(show); return; }
@@ -1739,16 +1777,16 @@
   var state = 'pick', age = 0, cx = YOU_CX, token = 0;
 
   // 그리기 도우미
-  function setTitle(lines, size, lh) {
+  function setTitle(lines) {
     var t1 = title.querySelector('.l1'), t2 = title.querySelector('.l2');
-    title.setAttribute('font-size', size);
-    t1.textContent = lines[0]; t1.setAttribute('y', baseline(80, size, lh).toFixed(1));
-    t2.textContent = lines[1] || ''; t2.setAttribute('y', baseline(80 + lh, size, lh).toFixed(1));
+    title.setAttribute('font-size', 46);
+    t1.textContent = lines[0]; t1.setAttribute('y', '128');
+    t2.textContent = lines[1] || ''; t2.setAttribute('y', '186');
   }
   function swapTitle(lines, size, lh) {
     var my = token;
     show(title, false);
-    setTimeout(function () { if (my !== token) return; setTitle(lines, size, lh); show(title, true); }, reduce ? 0 : 220);
+    setTimeout(function () { if (my !== token) return; setTitle(lines); show(title, true); }, reduce ? 0 : 220);
   }
   function groups(dim) {
     $$('.ag-group', function (g) {
@@ -2714,7 +2752,7 @@
     if (!pop) buildPop();
     popOpen = true;
     scene.style.height = scene.getBoundingClientRect().height + 'px';
-    scene.scrollIntoView({ block: 'center' });
+    scene.scrollIntoView({ block: 'center', inline: 'nearest' }); window.scrollTo(0, window.scrollY);
     var inner = pop.querySelector('.tk-pop-inner');
     layers.forEach(function (l) { inner.appendChild(l); }); inner.appendChild(input);
     paper(false);
@@ -3686,7 +3724,7 @@
     function act(b) {
       if (b.getAttribute('data-off') === '1') return;
       if (b.classList.contains('tr-home')) window.scrollTo({ top: 0, behavior: 'smooth' });
-      else { var t = document.getElementById('frame-39'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else { var t = document.getElementById('frame-39'); if (t) window.scrollTo({ left: 0, top: t.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' }); }
     }
     btns.forEach(function (b) {
       b.addEventListener('click', function () { act(b); });
