@@ -19,7 +19,8 @@ body {
 }
 
 .story {
-  --sw: min(100vh * 1.84, 142vw);
+  --sw: min(100vh * 1.7778, 137vw);
+  --sw: min(100dvh * 1.7778, 137vw);
   width: var(--sw);
   max-width: none;
   margin: 0 0 0 calc(50% - var(--sw) / 2);
@@ -93,10 +94,11 @@ body {
   border: 0;
   background: transparent;
   cursor: pointer;
-  left: calc(884.5 / 1920 * 100%);
-  top: calc(1001.5 / 1080 * 100%);
-  width: calc(218 / 1920 * 100%);
-  height: calc(48 / 1080 * 100%);
+  border-radius: 9px;
+  left: calc(904.5 / 1920 * 100%);
+  top: calc(1002.5 / 1080 * 100%);
+  width: calc(178 / 1920 * 100%);
+  height: calc(46 / 1080 * 100%);
 }
 
 .scene-slider .ss-knob {
@@ -170,23 +172,6 @@ body {
   stroke-dasharray: 6 6
 }
 
-.choice-scene .cq-stamp {
-  opacity: 0
-}
-
-.choice-scene .cq-stamp.is-stamped {
-  animation: cq-stamp-fade .6s ease forwards
-}
-
-@keyframes cq-stamp-fade {
-  from {
-    opacity: 0
-  }
-
-  to {
-    opacity: 1
-  }
-}
 
 
 /* 다시 판단 (Before/After) */
@@ -1113,35 +1098,6 @@ body {
   cursor: pointer
 }
 
-.rp-mark {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: rp-mark 2.1s ease-out forwards
-}
-
-@keyframes rp-mark {
-  0% {
-    opacity: .45;
-    transform: scaleX(0)
-  }
-
-  16% {
-    opacity: .45;
-    transform: scaleX(1)
-  }
-
-  75% {
-    opacity: .45;
-    transform: scaleX(1)
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1)
-  }
-}
-
 .rp-flash {
   animation: rp-flash 1.8s ease-in-out
 }
@@ -1839,12 +1795,7 @@ body {
   line-height: 1;
   --rr-ink: #2B2F3A;
   --rr-red: #D9434F;
-  --rr-hi: #4A5F8C;
-  --rr-mid: #33456D;
-  --rr-lo: #212D49;
-  --rr-in: #2A3A5E;
   --rr-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --rr-brush: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.9 .004' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.3'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>")
 }
 
 .receipt-scene .rr-defs {
@@ -1860,146 +1811,104 @@ body {
   height: 700px
 }
 
-/* 패널과 안쪽 프레임 */
-.receipt-scene .rr-panel {
+
+.receipt-scene .rr-panel,
+.receipt-scene .rr-frame {
   position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: var(--rr-brush), linear-gradient(160deg, var(--rr-hi), var(--rr-mid) 45%, var(--rr-lo));
-  background-blend-mode: overlay, normal;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .22), inset -2px -3px 0 rgba(0, 0, 0, .28), 0 2px 0 rgba(0, 0, 0, .1), 0 18px 28px -10px rgba(25, 32, 50, .45), 0 50px 70px -40px rgba(25, 32, 50, .6)
+  background: none
 }
 
-.receipt-scene .rr-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(100deg, rgba(255, 255, 255, .18), transparent 30%, transparent 70%, rgba(0, 0, 0, .12))
+.receipt-scene .rr-panel {
+  inset: 0
 }
 
 .receipt-scene .rr-frame {
-  position: absolute;
-  inset: 20px;
-  border-radius: 14px;
-  background: var(--rr-brush), linear-gradient(180deg, var(--rr-lo), var(--rr-in) 18%, var(--rr-mid));
-  background-blend-mode: overlay, normal;
-  box-shadow: inset 0 8px 14px rgba(0, 0, 0, .38), inset 0 -2px 0 rgba(255, 255, 255, .14), inset 3px 0 6px rgba(0, 0, 0, .18), 0 1px 0 rgba(255, 255, 255, .25), 0 -1px 0 rgba(0, 0, 0, .25)
+  inset: 20px
 }
 
-.receipt-scene .rr-emboss {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 614px;
-  text-align: center;
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: 2.5px;
-  background: linear-gradient(180deg, #F4F6FA 20%, #9AA3B5 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, .45)) drop-shadow(0 -1px 0 rgba(255, 255, 255, .25))
-}
 
-.receipt-scene .rr-emboss small {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 4px;
-  font-weight: 500
-}
-
-/* 출력구 (아래쪽, 종이는 위로 나옴) */
 .receipt-scene .rr-slot {
   position: absolute;
   left: -8px;
   right: -8px;
-  top: 568px;
-  height: 34px;
-  z-index: 5
+  top: -60px;
+  height: 40px;
+  z-index: 2;
+  filter: drop-shadow(0 6px 4px rgba(31, 38, 56, .16))
 }
 
 .receipt-scene .rr-bar {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #D7DBE1 22%, #9AA1AB 40%, #4B515B 50%, #A8AEB7 62%, #E9ECEF 85%, #C3C8CF 100%);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .35), 0 1px 0 rgba(0, 0, 0, .25), 0 10px 14px -4px rgba(0, 0, 0, .45)
+  border-radius: 12px;
+  border: 1px solid #9EA4AE;
+  background: linear-gradient(180deg, #FDFDFE, #E4E7EB 45%, #D2D6DC 55%, #B9BEC6)
+}
+
+.receipt-scene .rr-bar::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 1px;
+  height: 5px;
+  border-radius: 2.5px;
+  background: rgba(255, 255, 255, .8)
 }
 
 .receipt-scene .rr-bar::after {
   content: "";
   position: absolute;
-  left: 10px;
-  right: 10px;
-  top: 3px;
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent)
+  left: 13px;
+  right: 13px;
+  top: 10px;
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #9DA3AD, #D9DCE1)
 }
 
 .receipt-scene .rr-slit {
   position: absolute;
-  left: 30px;
-  right: 30px;
-  top: -4px;
-  height: 9px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #05070B, #1A1E26)
+  left: 22px;
+  right: 22px;
+  top: 16px;
+  height: 8px;
+  border-radius: 4px;
+  background: #14171E;
+  z-index: 1
 }
 
-.receipt-scene .rr-clip {
-  position: absolute;
-  top: 2px;
-  width: 76px;
-  height: 30px;
-  transform: scaleY(-1)
-}
-
-.receipt-scene .rr-clip.l {
-  left: 2px
-}
-
-.receipt-scene .rr-clip.r {
-  right: 2px;
-  transform: scale(-1, -1)
-}
-
-/* 종이가 지나가는 영역 */
-.receipt-scene .rr-feed {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 574px;
-  overflow: hidden;
-  z-index: 3
-}
-
-.receipt-scene .rr-feed::after {
+.receipt-scene .rr-slit::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 46px;
-  pointer-events: none;
-  z-index: 4;
-  background: linear-gradient(0deg, rgba(0, 0, 0, .45), transparent)
+  top: 9px;
+  height: 1px;
+  border-radius: .6px;
+  background: rgba(255, 255, 255, .55)
+}
+
+
+.receipt-scene .rr-feed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -36px;
+  height: 760px;
+  z-index: 3
 }
 
 .receipt-scene .rr-wrap {
   position: absolute;
-  left: 35px;
-  bottom: 0;
-  width: 310px;
-  will-change: transform;
-  transform: translateY(100%);
-  filter: drop-shadow(7px 12px 9px rgba(0, 0, 0, .32)) drop-shadow(1px 2px 1px rgba(0, 0, 0, .18))
+  left: 25px;
+  top: 0;
+  width: 328px;
+  filter: drop-shadow(0 8.2px 9px rgba(26, 31, 64, .22))
+}
+
+.receipt-scene .rr-row {
+  overflow: hidden
 }
 
 /* 감열지 */
@@ -2007,7 +1916,7 @@ body {
   position: relative;
   padding: 18px 14px 22px;
   color: var(--rr-ink);
-  background: linear-gradient(180deg, #FFFFFF, #FBFBFC 55%, #ECEEF1)
+  background: linear-gradient(180deg, #FFFFFF, #FBFBFC 55%, #E7E9ED)
 }
 
 .receipt-scene .rr-paper::before {
@@ -2021,12 +1930,13 @@ body {
   mix-blend-mode: multiply
 }
 
+/* 아래로 갈수록 어두워져 종이가 앞으로 휘어 보이게 */
 .receipt-scene .rr-paper::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(40, 48, 64, .07), transparent 8%, transparent 90%, rgba(40, 48, 64, .10))
+  background: linear-gradient(180deg, transparent 55%, rgba(40, 48, 64, .05) 85%, rgba(40, 48, 64, .10))
 }
 
 .receipt-scene .rr-ink {
@@ -2175,7 +2085,7 @@ body {
 /* STOP 도장 */
 .receipt-scene .rr-stamp {
   position: absolute;
-  left: 190px;
+  left: 262px;
   width: 112px;
   height: 112px;
   border-radius: 50%;
@@ -2219,6 +2129,15 @@ body {
 /* 장면 사이 1px 틈 줄 없애기 */
 .story-frame+.story-frame {
   margin-top: -1px
+}
+
+
+.check-scene .hd {
+  transition: opacity .3s
+}
+
+.check-scene.is-result .hd {
+  opacity: 0
 }
 
 /* 장면 제목 (화면에서는 숨김) */
