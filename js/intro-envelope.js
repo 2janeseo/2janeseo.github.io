@@ -55,6 +55,9 @@
       var m = tm.transform.baseVal.consolidate();
       if (!m) return;
       m = m.matrix;
+      // 초대장 전체를 살짝 줄인 바깥 묶음(.iv-fit)의 변환도 함께 곱함
+      var fit = svg.querySelector('.iv-fit'), fc = fit && fit.transform.baseVal.consolidate();
+      if (fc) m = fc.matrix.multiply(m);
       holoT.style.transform = 'matrix(' + [m.a * k, m.b * k, m.c * k, m.d * k, m.e * k + ox, m.f * k + oy].map(function (v) { return v.toFixed(4); }).join(',') + ')';
     }
     function applyTilt() {

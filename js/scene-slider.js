@@ -17,7 +17,7 @@
     var WIN = 0.55;           // 사람 1명이 이동하는 데 쓰는 진행 구간
     var SPEED = 0.8;          // 진행 속도 (1 = 2025→2026 전체를 1초에)
     var STRIDE = 3.8;         // 초당 걸음 사이클 수
-    var LEG = 40, ARM = 46;   // 다리·팔 흔들림 각도(도)
+    var LEG = 26, ARM = 8;   // 다리 들어 올리는 높이(그림 단위), 팔 흔들림 각도(도)
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function limb(el) {
@@ -108,15 +108,14 @@
         if (moving) ag.phase += dt * STRIDE * 6.2832;
         var s = (1 - Math.cos(ag.phase)) / 2 * ag.swing;          // 0..1
         var bob = -Math.abs(Math.sin(ag.phase)) * 2.2 * ag.swing;  // 위아래 통통
-        rot(ag.legB, -LEG * s);
-        rot(ag.legF,  LEG * s);
-        rot(ag.armB,  ARM * s);
-        rot(ag.armF, -ARM * s);
-        // 옆모습: 가는 방향을 바라보게 좌우를 뒤집음
-        if (ag.lx !== undefined && Math.abs(x - ag.lx) > 0.01) ag.dir = x > ag.lx ? 1 : -1;
-        ag.lx = x;
+        // 정면 걸음: 다리를 번갈아 들어 올리고, 팔은 살짝만 흔듦
+        var w = Math.sin(ag.phase) * ag.swing;
+        if (ag.legB) ag.legB.el.setAttribute('transform', 'translate(0 ' + (-Math.max(0, w) * LEG).toFixed(1) + ')');
+        if (ag.legF) ag.legF.el.setAttribute('transform', 'translate(0 ' + (-Math.max(0, -w) * LEG).toFixed(1) + ')');
+        rot(ag.armB,  ARM * w);
+        rot(ag.armF,  ARM * w);
         ag.run.setAttribute('transform',
-          'translate(' + (ag.cx + x).toFixed(1) + ' ' + (ag.cy + y + bob).toFixed(1) + ') scale(' + (ag.dir || 1) + ' 1)');
+          'translate(' + (ag.cx + x).toFixed(1) + ' ' + (ag.cy + y + bob).toFixed(1) + ')');
         if (moving || ag.swing > 0.01) busy = true;
       }
       return busy;

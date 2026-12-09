@@ -282,7 +282,7 @@
 
 
 /* ===== [추가] 처음 한 번 출력구 인쇄 (#frame-03) ===== */
-#frame-03.paper.paper-top::before{top:6.2%}
+#frame-03.paper.paper-top::before{top:-200px}   /* 출력구 아래 종이 중간에 그림자 경계가 생기지 않게 */
 .pi-cover{position:fixed;inset:0;z-index:50;pointer-events:none;transition:opacity .25s;overflow:hidden;background:#222C3F}
 .pi-cover::before{content:"";position:absolute;inset:0}
 .pi-cover.is-done{opacity:0}
